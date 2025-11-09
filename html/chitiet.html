@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chi tiết sản phẩm - Fresh Fruits</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css">
+    <style>
+        :root {
+            --primary-green: #90EE90;
+            --accent-orange: #FFD580;
+            --light-gray: #F5F5F5;
+            --hover-green: #7FCD7F;
+        }
+
+        body {
+            background-color: white;
+        }
+
+        .btn-custom-primary {
+            background-color: var(--primary-green);
+            border: none;
+            color: #2C5530;
+            transition: all 0.3s;
+        }
+
+        .btn-custom-primary:hover {
+            background-color: var(--hover-green);
+            color: #1A331D;
+        }
+
+        .product-price {
+            color: #FF8C00;
+            font-size: 1.8rem;
+            font-weight: bold;
+        }
+
+        .breadcrumb-custom {
+            background-color: var(--light-gray);
+            padding: 0.75rem 1rem;
+            border-radius: 0.5rem;
+        }
+
+        .card {
+            border: none;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+        }
+
+        .related-title {
+            color: #2C5530;
+            border-bottom: 2px solid var(--primary-green);
+            padding-bottom: 0.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .stock-badge {
+            background-color: var(--accent-orange);
+            color: #664400;
+            padding: 0.5rem 1rem;
+            border-radius: 0.5rem;
+            display: inline-block;
+        }
+
+        .reviews-section {
+            background-color: var(--light-gray);
+            padding: 2rem;
+            border-radius: 1rem;
+            margin-top: 3rem;
+        }
+
+        .star-rating {
+            color: #FFB100;
+        }
+
+        footer {
+            background-color: var(--light-gray);
+            margin-top: 4rem;
+        }
+
+        .quantity-input {
+            border: 2px solid var(--primary-green);
+            border-radius: 0.5rem;
+        }
+
+        .product-description {
+            background-color: #F8FFF8;
+            padding: 1.5rem;
+            border-radius: 1rem;
+            margin: 1rem 0;
+        }
+    </style>
+</head>
+<body>
+    <main class="py-5">
+        <div class="container">
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb breadcrumb-custom">
+                    <li class="breadcrumb-item"><a href="index.php" class="text-decoration-none">Trang chủ</a></li>
+                    <li class="breadcrumb-item"><a href="sanpham.php" class="text-decoration-none">Trái cây</a></li>
+                    <li class="breadcrumb-item active" aria-current="page">Chi tiết sản phẩm</li>
+                </ol>
+            </nav>
+
+            <div class="row mt-4">
+                <div class="col-md-6">
+                    <div class="card">
+                        <img src="../code/img/chomchom.jpg" alt="Fruit Image" class="img-fluid rounded">
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <h1 class="mb-3">Táo Envy New Zealand</h1>
+                    <span class="stock-badge mb-3">
+                        <i class="fas fa-box-open me-2"></i>Còn 50 sản phẩm
+                    </span>
+                    <div class="product-price my-3">159.000đ/kg</div>
+                    <div class="product-description">
+                        <p>Táo Envy có nguồn gốc từ New Zealand, với vỏ màu đỏ thẫm đặc trưng. Táo có độ giòn cao, vị ngọt tự nhiên và hương thơm đặc biệt.</p>
+                    </div>
+                    
+                    <form action="" method="post" class="mt-4">
+                        <div class="d-flex align-items-center gap-3">
+                            <input type="number" class="form-control quantity-input" name="quantity" value="1" min="1" max="50" style="max-width: 100px;">
+                            <button class="btn btn-custom-primary btn-lg" type="submit" name="add_to_cart">
+                                <i class="fas fa-shopping-cart me-2"></i>Thêm vào giỏ
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <section class="mt-5">
+                <h3 class="related-title">Sản phẩm liên quan</h3>
+                <div class="row row-cols-1 row-cols-md-4 g-4">
+                    <div class="col">
+                        <div class="card h-100">
+                            <img src="../code/img/img2.jpg" class="card-img-top" alt="Related fruit">
+                            <div class="card-body">
+                                <h5 class="card-title">Táo Gala</h5>
+                                <p class="text-warning fw-bold">89.000đ/kg</p>
+                                <a href="#" class="btn btn-custom-primary w-100">Xem chi tiết</a>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Repeat for other related products -->
+                </div>
+            </section>
+
+            <section class="reviews-section">
+                <h3 class="mb-4">Đánh giá sản phẩm</h3>
+                <div class="mb-4">
+                    <span class="h4 me-2">4.5</span>
+                    <span class="star-rating">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star-half-alt"></i>
+                    </span>
+                    <span class="text-muted">(125 đánh giá)</span>
+                </div>
+
+                <div class="card mb-3">
+                    <div class="card-body">
+                        <div class="d-flex justify-content-between align-items-center">
+                            <h5 class="card-title">Nguyễn Văn A</h5>
+                            <span class="star-rating">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </span>
+                        </div>
+                        <p class="card-text">Trái cây rất tươi, đóng gói cẩn thận. Sẽ ủng hộ shop dài dài.</p>
+                        <small class="text-muted">Đánh giá vào: 15/01/2025</small>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <footer class="py-4">
+        <div class="container text-center">
+            <p class="mb-0">© 2025 Fresh Fruits. Tất cả các quyền được bảo lưu.</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

@@ -1,0 +1,301 @@
+
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fresh Fruits - Trái Cây Tươi Ngon</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
+    <link rel="stylesheet" href="../css/index.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+
+</head>
+<body>
+    <!-- Top Header -->
+    <div class="top-header">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-md-6">
+                    <div class="d-flex gap-4">
+                        <span><i class="fas fa-phone-alt me-2"></i>0123.456.789</span>
+                        <span><i class="fas fa-envelope me-2"></i>support@freshfruits.com</span>
+                    </div>
+                </div>
+                <div class="col-md-6 text-end">
+                    <a href="#" class="me-4"><i class="fas fa-truck me-2"></i>Theo dõi đơn hàng</a>
+                    <a href="#"><i class="fas fa-map-marker-alt me-2"></i>Tìm cửa hàng</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Header -->
+    <header class="bg-white shadow-md sticky top-0 z-50">
+        <nav class="container mx-auto px-4 py-4">
+            <div class="flex items-center justify-between">
+                <!-- Logo -->
+                <a href="#" style="text-decoration: none; color: green;" class="text-2xl font-bold text-green-600 flex items-center">
+                    <i class="fas fa-apple-alt mr-2"></i>
+                    <span>Fresh Fruits</span>
+                </a>
+    
+                <!-- Navigation Menu -->
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="#" class="nav-link hover:text-green-600">Trang chủ</a>
+                    <a href="#" class="nav-link hover:text-green-600">Sản phẩm</a>
+                    <a href="#" class="nav-link hover:text-green-600">Khuyến mãi</a>
+                    <a href="#" class="nav-link hover:text-green-600">Tin tức</a>
+                    <a href="#" class="nav-link hover:text-green-600">Liên hệ</a>
+                </div>
+    
+                <!-- User Actions -->
+                <div class="flex items-center space-x-6">
+                    <button class="hover:text-green-600">
+                        <i class="fas fa-search"></i>
+                    </button>
+                    <button class="hover:text-green-600 relative">
+                        <i class="fas fa-shopping-cart"></i>
+                        <span class="absolute -top-2 -right-2 bg-red-500 text-white text-xs rounded-full w-5 h-5 flex items-center justify-center">0</span>
+                    </button>
+                    <button class="hover:text-green-600">
+                        <i class="fas fa-user"></i>
+                    </button>
+                    <!-- Mobile Menu Button -->
+                    <!-- <button class="md:hidden hover:text-green-600">
+                        <i class="fas fa-bars"></i>
+                    </button> -->
+                </div>
+            </div>
+        </nav>
+    </header>
+    
+
+    <!-- Hero Carousel -->
+    <div id="heroCarousel" class="carousel slide hero-carousel" data-bs-ride="carousel">
+        <div class="carousel-inner">
+            <div class="carousel-item active">
+                <img src="../img/img1.jpg" class="d-block w-100" alt="Fresh Fruits">
+                <div class="carousel-caption text-center">
+                    <h2 class="animate__animated animate__fadeInDown">Trái Cây Tươi Ngon</h2>
+                    <p class="animate__animated animate__fadeInUp mb-4">Tận hưởng hương vị tự nhiên từ những trái cây tươi ngon nhất</p>
+                    <a href="#" class="btn btn-primary animate__animated animate__fadeInUp">Mua ngay</a>
+                </div>
+            </div>
+            <div class="carousel-item">
+                <img src="../img/img2.jpg" class="d-block w-100" alt="Organic Fruits">
+                <div class="carousel-caption text-center">
+                    <h2 class="animate__animated animate__fadeInDown">100% Organic</h2>
+                    <p class="animate__animated animate__fadeInUp mb-4">Trái cây hữu cơ, đảm bảo sức khỏe cho gia đình bạn</p>
+                    <a href="#" class="btn btn-primary animate__animated animate__fadeInUp">Khám phá ngay</a>
+                </div>
+            </div>
+            <div class="carousel-item">
+                <img src="../img/img3.jpg" class="d-block w-100" alt="Organic Fruits">
+                <div class="carousel-caption text-center">
+                    <h2 class="animate__animated animate__fadeInDown">100% Organic</h2>
+                    <p class="animate__animated animate__fadeInUp mb-4">Trái cây hữu cơ, đảm bảo sức khỏe cho gia đình bạn</p>
+                    <a href="#" class="btn btn-primary animate__animated animate__fadeInUp">Khám phá ngay</a>
+                </div>
+            </div>
+        </div>
+        <button class="carousel-control-prev" type="button" data-bs-target="#heroCarousel" data-bs-slide="prev">
+            <span class="carousel-control-prev-icon"></span>
+        </button>
+        <button class="carousel-control-next" type="button" data-bs-target="#heroCarousel" data-bs-slide="next">
+            <span class="carousel-control-next-icon"></span>
+        </button>
+    </div>
+
+    <!-- san pham noi bat -->
+    <section class="bg-gray-100">
+        <div class="max-w-7xl mx-auto p-4">
+            <h1 class="section-title">Sản phẩm nổi bật</h1>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            
+            <!-- Natural Bottled Juice -->
+            <div class="product-card rounded-lg shadow-lg">
+              <img src="/api/placeholder/600/400" alt="Natural juice" class="w-full h-full object-cover absolute inset-0"/>
+              <div class="card-content absolute inset-0 flex flex-col justify-end p-6">
+                <span class="category-tag bg-green-500 text-white px-3 py-1 rounded-full text-sm inline-block mb-2 w-fit">
+                  Product organic
+                </span>
+                <div class="text-content">
+                  <h2 class="text-3xl font-bold text-white mb-2">Natural bottled Juice</h2>
+                  <p class="text-gray-200">With 40% Off All Juices</p>
+                </div>
+              </div>
+            </div>
+      
+            <!-- Fresh Fruit -->
+            <div class="product-card rounded-lg shadow-lg">
+              <img src="../img/img1.jpg" alt="Fresh fruits" class="w-full h-full object-cover absolute inset-0"/>
+              <div class="card-content absolute inset-0 flex flex-col justify-end p-6">
+                <span class="category-tag bg-yellow-500 text-white px-3 py-1 rounded-full text-sm inline-block mb-2 w-fit">
+                  Product fruits
+                </span>
+                <div class="text-content">
+                  <h2 class="text-3xl font-bold text-white mb-2">Fresh Fruit</h2>
+                  <p class="text-gray-200">Coming From The Natural Farm</p>
+                </div>
+              </div>
+            </div>
+      
+            <!-- Fresh Vegetable Farm -->
+            <div class="product-card rounded-lg shadow-lg">
+              <img src="../img/img2.jpg" alt="Fresh vegetables" class="w-full h-full object-cover absolute inset-0"/>
+              <div class="card-content absolute inset-0 flex flex-col justify-end p-6">
+                <span class="category-tag bg-emerald-500 text-white px-3 py-1 rounded-full text-sm inline-block mb-2 w-fit">
+                  Featured
+                </span>
+                <div class="text-content">
+                  <h2 class="text-3xl font-bold text-white mb-2">Fresh Vegetable Farm</h2>
+                  <p class="text-gray-200">100% natural vegetables</p>
+                </div>
+              </div>
+            </div>
+      
+            <!-- Extra 20% Off Food -->
+            <div class="product-card rounded-lg shadow-lg">
+              <img src="/api/placeholder/600/400" alt="Food sale" class="w-full h-full object-cover absolute inset-0"/>
+              <div class="card-content absolute inset-0 flex flex-col justify-end p-6">
+                <span class="category-tag bg-red-500 text-white px-3 py-1 rounded-full text-sm inline-block mb-2 w-fit">
+                  Product sale
+                </span>
+                <div class="text-content">
+                  <h2 class="text-3xl font-bold text-white mb-2">Extra 20% Off Food</h2>
+                  <p class="text-gray-200">On all Weekend Sales</p>
+                </div>
+              </div>
+            </div>
+      
+          </div>
+        </div>
+      </section>
+
+    <!-- Categories Section -->
+    <section class="categories-section">
+        <div class="container">
+            <h2 class="section-title">Danh Mục Sản Phẩm</h2>
+            <div class="row">
+                
+                <div class="col-md-3">
+                    <div class="category-card">
+                        <img src="img/img1.jpg" alt="" class="category-image">
+                        <div class="category-overlay">
+                            <h3></h3>
+                            <a href="sanpham.php?category=<?php echo $category['CategoryID']; ?>" class="btn btn-outline">Xem thêm</a>
+                        </div>
+                    </div>
+                </div>
+               
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about-section">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-md-6">
+                    <h2 class="mb-4">Về Fresh Fruits</h2>
+                    <p class="mb-4">Fresh Fruits tự hào là địa chỉ cung cấp trái cây tươi ngon hàng đầu, với quy trình tuyển chọn nghiêm ngặt và cam kết mang đến cho khách hàng những sản phẩm chất lượng nhất.</p>
+                    <div class="row mb-4">
+                        <div class="col-6">
+                            <div class="d-flex align-items-center mb-3">
+                                <i class="fas fa-check-circle text-success me-2"></i>
+                                <span>100% Trái cây tươi</span>
+                            </div>
+                            <div class="d-flex align-items-center">
+                                <i class="fas fa-check-circle text-success me-2"></i>
+                                <span>Giao hàng nhanh chóng</span>
+                            </div>
+                        </div>
+                        <div class="col-6">
+                            <div class="d-flex align-items-center mb-3">
+                                <i class="fas fa-check-circle text-success me-2"></i>
+                                <span>Nguồn gốc rõ ràng</span>
+                            </div>
+                            <div class="d-flex align-items-center">
+                                <i class="fas fa-check-circle text-success me-2"></i>
+                                <span>Giá cả hợp lý</span>
+                            </div>
+                        </div>
+                    </div>
+                    <a href="#" class="btn btn-primary">Tìm hiểu thêm</a>
+                </div>
+                <div class="col-md-6">
+                    <div class="about-image">
+                        <img src="img/img1.jpg" alt="About Fresh Fruits" class="img-fluid rounded">
+                    </div>
+                </div>
+            </div>
+        </div>  
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-3">
+                    <h4 class="footer-title">Fresh Fruits</h4>
+                    <p>Chuyên cung cấp các loại trái cây tươi ngon, chất lượng cao với giá cả phải chăng.</p>
+                    <div class="social-links mt-4">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <h4 class="footer-title">Liên kết nhanh</h4>
+                    <ul class="footer-links">
+                        <li><a href="#">Trang chủ</a></li>
+                        <li><a href="#">Sản phẩm</a></li>
+                        <li><a href="#">Khuyến mãi</a></li>
+                        <li><a href="#">Tin tức</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-3">
+                    <h4 class="footer-title">Hỗ trợ khách hàng</h4>
+                    <ul class="footer-links">
+                        <li><a href="#">Hướng dẫn mua hàng</a></li>
+                        <li><a href="#">Chính sách đổi trả</a></li>
+                        <li><a href="#">Chính sách bảo mật</a></li>
+                        <li><a href="#">Điều khoản dịch vụ</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-3">
+                    <h4 class="footer-title">Liên hệ</h4>
+                    <ul class="footer-links">
+                        <li><i class="fas fa-map-marker-alt me-2"></i>123 Đường ABC, Quận XYZ, TP.HCM</li>
+                        <li><i class="fas fa-phone-alt me-2"></i>0123.456.789</li>
+                        <li><i class="fas fa-envelope me-2"></i>support@freshfruits.com</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="text-center mt-5 pt-4 border-top border-secondary">
+                <p>&copy; 2025 Fresh Fruits. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Add animation on scroll
+        function revealOnScroll() {
+            var reveals = document.querySelectorAll('.animate__animated');
+            reveals.forEach(reveal => {
+                var windowHeight = window.innerHeight;
+                var elementTop = reveal.getBoundingClientRect().top;
+                if (elementTop < windowHeight - 100) {
+                    reveal.classList.add('animate__fadeIn');
+                }
+            });
+        }
+
+        window.addEventListener('scroll', revealOnScroll);
+    </script>
+</body>
+</html>

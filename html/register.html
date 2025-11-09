@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fruit Shop Registration</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css">
+    <style>
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        @keyframes floatText {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+            100% { transform: translateY(0px); }
+        }
+
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .hero-text {
+            animation: floatText 3s ease-in-out infinite;
+            text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.3);
+        }
+
+        .form-appear {
+            animation: fadeIn 0.8s ease-out forwards;
+            opacity: 0;
+        }
+
+        .delay-1 { animation-delay: 0.2s; }
+        .delay-2 { animation-delay: 0.4s; }
+        .delay-3 { animation-delay: 0.6s; }
+        .delay-4 { animation-delay: 0.8s; }
+        .delay-5 { animation-delay: 1s; }
+
+        .input-focus-effect:focus {
+            transform: translateY(-2px);
+            transition: all 0.3s ease;
+        }
+
+        .social-icon {
+            transition: all 0.3s ease;
+        }
+
+        .social-icon:hover {
+            transform: translateY(-5px);
+            color: #047857;
+        }
+
+        .overlay {
+            background: linear-gradient(45deg, rgba(4, 120, 87, 0.8), rgba(6, 95, 70, 0.9));
+            animation: gradientBG 15s ease infinite;
+            background-size: 200% 200%;
+        }
+    </style>
+</head>
+<body class="bg-green-100 flex items-center justify-center min-h-screen">
+    <div class="bg-white flex flex-col md:flex-row w-full max-w-4xl mx-auto shadow-xl rounded-xl overflow-hidden">
+        <!-- Left Panel -->
+        <div class="w-full md:w-1/2 h-[600px] relative ">
+            <div class="absolute inset-0 bg-cover bg-center" style="background-image: url('https://img.tripi.vn/cdn-cgi/image/width=700,height=700/https://gcs.tripi.vn/public-tripi/tripi-feed/img/474118whR/mau-background-trai-cay-tuoi_044221427.jpg');"></div>
+            <div class="overlay absolute inset-0 flex flex-col justify-center items-center">
+                <h1 class="hero-text text-5xl font-bold text-white mb-4">FRUIT SHOP</h1>
+                <p class="hero-text text-white text-center text-lg">Register to Get Fresh & Organic Fruits</p>
+            </div>
+        </div>
+
+        <!-- Right Panel -->
+        <div class="w-full md:w-1/2 p-8 bg-green-50">
+            <form class="space-y-6" method="POST" action="register.php">
+                <div class="form-appear delay-1">
+                    <label for="username" class="sr-only">Username</label>
+                    <input id="username" name="username" type="text" required 
+                           class="input-focus-effect w-full px-4 py-2 border-b-2 border-green-300 bg-transparent text-green-700 placeholder-green-500 focus:outline-none focus:border-green-500 transition-all duration-300"
+                           placeholder="Username">
+                </div>
+                
+                <div class="form-appear delay-2">
+                    <label for="email" class="sr-only">Email</label>
+                    <input id="email" name="email" type="email" required 
+                           class="input-focus-effect w-full px-4 py-2 border-b-2 border-green-300 bg-transparent text-green-700 placeholder-green-500 focus:outline-none focus:border-green-500 transition-all duration-300"
+                           placeholder="Email">
+                </div>
+
+                <div class="form-appear delay-3">
+                    <label for="password" class="sr-only">Password</label>
+                    <input id="password" name="password" type="password" required 
+                           class="input-focus-effect w-full px-4 py-2 border-b-2 border-green-300 bg-transparent text-green-700 placeholder-green-500 focus:outline-none focus:border-green-500 transition-all duration-300"
+                           placeholder="Password">
+                </div>
+
+                <div class="form-appear delay-4">
+                    <label for="fullname" class="sr-only">Full Name</label>
+                    <input id="fullname" name="fullname" type="text" required 
+                           class="input-focus-effect w-full px-4 py-2 border-b-2 border-green-300 bg-transparent text-green-700 placeholder-green-500 focus:outline-none focus:border-green-500 transition-all duration-300"
+                           placeholder="Full Name">
+                </div>
+
+                <div class="form-appear delay-4">
+                    <label for="phone" class="sr-only">Phone Number</label>
+                    <input id="phone" name="phone" type="tel" 
+                           class="input-focus-effect w-full px-4 py-2 border-b-2 border-green-300 bg-transparent text-green-700 placeholder-green-500 focus:outline-none focus:border-green-500 transition-all duration-300"
+                           placeholder="Phone Number">
+                </div>
+
+                <div class="form-appear delay-5">
+                    <label for="address" class="sr-only">Address</label>
+                    <input id="address" name="address" type="text" 
+                           class="input-focus-effect w-full px-4 py-2 border-b-2 border-green-300 bg-transparent text-green-700 placeholder-green-500 focus:outline-none focus:border-green-500 transition-all duration-300"
+                           placeholder="Address">
+                </div>
+
+                <div class="form-appear delay-5">
+                    <button type="submit" 
+                            class="w-full py-2 bg-green-600 text-white font-semibold rounded-lg hover:bg-green-700 focus:outline-none focus:ring-2 focus:ring-green-500 focus:ring-opacity-50 transition-all duration-300 transform hover:scale-105">
+                        Create Account
+                    </button>
+                </div>
+            </form>
+
+            <div class="mt-6 text-center text-green-700 form-appear delay-5">
+                <p class="mb-2">Already have an account? <a href="login.php" class="text-green-600 hover:text-green-800 font-semibold">Login here</a></p>
+                <p class="mb-4">Or sign up with</p>
+                <div class="flex justify-center space-x-6 mt-4">
+                    <a href="#" class="social-icon text-2xl"><i class="fab fa-facebook"></i></a>
+                    <a href="#" class="social-icon text-2xl"><i class="fab fa-youtube"></i></a>
+                    <a href="#" class="social-icon text-2xl"><i class="fab fa-twitter"></i></a>
+                    <a href="#" class="social-icon text-2xl"><i class="fab fa-google-plus"></i></a>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

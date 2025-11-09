@@ -1,0 +1,17 @@
+# Dependencies
+/vendor/
+
+# Composer lock file
+composer.lock
+
+# Environment configuration
+config.php
+order-ggsheet-a9c71412086c.json
+client_secret_1077753359986-ivqpgpoevr7bu8p8np5ge8llffedqvpe.apps.googleusercontent.com.json
+
+# IDE and OS files
+.idea/
+.vscode/
+*.swp
+*~
+.DS_Store

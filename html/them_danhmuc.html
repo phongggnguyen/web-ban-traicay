@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Thêm Danh Mục - FreshFruit Admin</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-color: #4CAF50;
+            --secondary-color: #45a049;
+            --bg-light: #f8faf8;
+            --text-dark: #2c3e50;
+            --sidebar-width: 250px;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-light);
+            color: var(--text-dark);
+        }
+
+        /* Sidebar Styles */
+        .sidebar {
+            position: fixed;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: var(--sidebar-width);
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            padding-top: 1rem;
+            transition: all 0.3s ease;
+            z-index: 1000;
+            box-shadow: 2px 0 10px rgba(0,0,0,0.1);
+        }
+
+        .sidebar-header {
+            padding: 1.5rem;
+            text-align: center;
+            color: white;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .nav-link {
+            color: rgba(255,255,255,0.8) !important;
+            padding: 1rem 1.5rem;
+            display: flex;
+            align-items: center;
+            transition: all 0.3s ease;
+        }
+
+        .nav-link:hover {
+            background-color: rgba(255,255,255,0.1);
+            color: white !important;
+            transform: translateX(5px);
+        }
+
+        .nav-link i {
+            margin-right: 10px;
+            width: 20px;
+        }
+
+        /* Main Content */
+        .main-content {
+            margin-left: var(--sidebar-width);
+            padding: 2rem;
+        }
+
+        /* Form Styles */
+        .form-container {
+            background: white;
+            border-radius: 15px;
+            padding: 2rem;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .form-section {
+            background: #f8f9fa;
+            border-radius: 10px;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .form-section h4 {
+            color: var(--primary-color);
+            margin-bottom: 1.5rem;
+            font-size: 1.2rem;
+            font-weight: 600;
+        }
+
+        .form-label {
+            font-weight: 500;
+            color: var(--text-dark);
+            margin-bottom: 0.5rem;
+        }
+
+        .form-control {
+            border-radius: 8px;
+            border: 1px solid #ced4da;
+            padding: 0.75rem;
+        }
+
+        .form-control:focus {
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 0.2rem rgba(76, 175, 80, 0.25);
+        }
+
+        .image-preview {
+            width: 200px;
+            height: 200px;
+            border-radius: 10px;
+            border: 2px dashed #ced4da;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-top: 10px;
+            cursor: pointer;
+            overflow: hidden;
+        }
+
+        .image-preview img {
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: cover;
+        }
+
+        .btn-submit {
+            background: var(--primary-color);
+            color: white;
+            padding: 0.75rem 2rem;
+            border-radius: 8px;
+            border: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+
+        .btn-submit:hover {
+            background: var(--secondary-color);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        .btn-cancel {
+            background: #dc3545;
+            color: white;
+            padding: 0.75rem 2rem;
+            border-radius: 8px;
+            border: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+
+        .btn-cancel:hover {
+            background: #c82333;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        /* Table Styles */
+        .category-table {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            margin-top: 2rem;
+        }
+
+        .category-table th {
+            background-color: var(--primary-color);
+            color: white;
+            font-weight: 500;
+            padding: 1rem;
+        }
+
+        .category-table td {
+            padding: 1rem;
+            vertical-align: middle;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .main-content {
+                margin-left: 0;
+            }
+            
+            .sidebar {
+                transform: translateX(-100%);
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Sidebar -->
+    <div class="sidebar">
+        <div class="sidebar-header">
+            <h3>🍎 FreshFruit Admin</h3>
+        </div>
+        <div class="nav flex-column">
+            <a class="nav-link" href="admin_index.php">
+                <i class="fas fa-chart-pie"></i> Tổng quan
+            </a>
+            <a class="nav-link" href="#products">
+                <i class="fas fa-apple-alt"></i> Sản phẩm
+            </a>
+            <a class="nav-link active" href="#categories">
+                <i class="fas fa-tags"></i> Danh mục
+            </a>
+            <a class="nav-link" href="#orders">
+                <i class="fas fa-shopping-basket"></i> Đơn hàng
+            </a>
+            <a class="nav-link" href="#customers">
+                <i class="fas fa-users"></i> Khách hàng
+            </a>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h2>Quản lý Danh Mục</h2>
+            <a href="admin_index.php" class="btn btn-outline-secondary">
+                <i class="fas fa-arrow-left"></i> Quay lại
+            </a>
+        </div>
+
+        <div class="form-container">
+            <form action="process_add_category.php" method="POST" enctype="multipart/form-data">
+                <!-- Thông tin danh mục -->
+                <div class="form-section">
+                    <h4><i class="fas fa-folder"></i> Thông tin danh mục</h4>
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label for="categoryName" class="form-label">Tên danh mục</label>
+                            <input type="text" class="form-control" id="categoryName" name="categoryName" required 
+                                   placeholder="VD: Trái cây nhiệt đới">
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label for="categorySlug" class="form-label">Đường dẫn tĩnh (Slug)</label>
+                            <input type="text" class="form-control" id="categorySlug" name="categorySlug" required
+                                   placeholder="VD: trai-cay-nhiet-doi">
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-12 mb-3">
+                            <label for="categoryDescription" class="form-label">Mô tả danh mục</label>
+                            <textarea class="form-control" id="categoryDescription" name="categoryDescription" rows="3"
+                                    placeholder="Mô tả chi tiết về danh mục..."></textarea>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Hình ảnh danh mục -->
+                <div class="form-section">
+                    <h4><i class="fas fa-image"></i> Hình ảnh đại diện</h4>
+                    <div class="row">
+                        <div class="col-md-6">
+                            <label for="categoryImage" class="form-label">Hình ảnh danh mục</label>
+                            <input type="file" class="form-control" id="categoryImage" name="categoryImage" accept="image/*">
+                            <div class="image-preview mt-2">
+                                <img src="/api/placeholder/200/200" alt="Category Preview" id="imagePreview">
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <label for="displayOrder" class="form-label">Thứ tự hiển thị</label>
+                            <input type="number" class="form-control" id="displayOrder" name="displayOrder" min="1" value="1">
+                            <div class="form-check mt-3">
+                                <input class="form-check-input" type="checkbox" id="isActive" name="isActive" checked>
+                                <label class="form-check-label" for="isActive">
+                                    Kích hoạt danh mục
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Cài đặt SEO -->
+                <div class="form-section">
+                    <h4><i class="fas fa-search"></i> Tối ưu SEO</h4>
+                    <div class="row">
+                        <div class="col-md-12 mb-3">
+                            <label for="metaTitle" class="form-label">Tiêu đề SEO</label>
+                            <input type="text" class="form-control" id="metaTitle" name="metaTitle"
+                                   placeholder="Tiêu đề hiển thị trên công cụ tìm kiếm">
+                        </div>
+                        <div class="col-md-12 mb-3">
+                            <label for="metaDescription" class="form-label">Mô tả SEO</label>
+                            <textarea class="form-control" id="metaDescription" name="metaDescription" rows="2"
+                                    placeholder="Mô tả hiển thị trên công cụ tìm kiếm"></textarea>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Buttons -->
+                <div class="d-flex justify-content-end gap-3 mt-4">
+                    <button type="button" class="btn btn-cancel">Hủy bỏ</button>
+                    <button type="submit" class="btn btn-submit">Thêm danh mục</button>
+                </div>
+            </form>
+        </div>
+
+        <!-- Danh sách danh mục hiện tại -->
+        <div class="category-table mt-5">
+            <h4 class="p-3 mb-0">Danh sách danh mục hiện tại</h4>
+            <table class="table table-hover mb-0">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Tên danh mục</th>
+                        <th>Đường dẫn</th>
+                        <th>Trạng thái</th>
+                        <th>Thứ tự</th>
+                        <th>Thao tác</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>1</td>
+                        <td>Trái cây nhiệt đới</td>
+                        <td>trai-cay-nhiet-doi</td>
+                        <td><span class="badge bg-success">Hoạt động</span></td>
+                        <td>1</td>
+                        <td>
+                            <button class="btn btn-sm btn-warning me-2"><i class="fas fa-edit"></i></button>
+                            <button class="btn btn-sm btn-danger"><i class="fas fa-trash"></i></button>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>2</td>
+                        <td>Trái cây nhập khẩu</td>
+                        <td>trai-cay-nhap-khau</td>
+                        <td><span class="badge bg-success">Hoạt động</span></td>
+                        <td>2</td>
+                        <td>
+                            <button class="btn btn-sm btn-warning me-2"><i class="fas fa-edit"></i></button>
+                            <button class="btn btn-sm btn-danger"><i class="fas fa-trash"></i></button>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

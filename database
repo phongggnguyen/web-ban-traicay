@@ -1,0 +1,219 @@
+-- Tạo database
+CREATE DATABASE fruitshop;
+USE fruitshop;
+
+-- Bảng Categories (Danh mục)
+CREATE TABLE categories (
+  CategoryID int(11) NOT NULL AUTO_INCREMENT,
+  CategoryName varchar(100) NOT NULL,
+  Description text DEFAULT NULL,
+  PRIMARY KEY (CategoryID)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+-- Dữ liệu mẫu cho bảng categories
+INSERT INTO categories (CategoryName, Description) VALUES
+('Trái cây nhiệt đới', 'Các loại trái cây đặc trưng vùng nhiệt đới'),
+('Trái cây nhập khẩu', 'Trái cây nhập khẩu từ các nước'),
+('Trái cây theo mùa', 'Trái cây theo mùa vụ trong năm'),
+('Trái cây organic', 'Trái cây được trồng theo tiêu chuẩn organic'),
+('Giỏ trái cây quà tặng', 'Các loại giỏ trái cây được thiết kế đẹp'),
+('Combo trái cây', 'Các gói combo trái cây tiết kiệm');
+
+-- Bảng Suppliers (Nhà cung cấp)
+CREATE TABLE suppliers (
+  SupplierID int(11) NOT NULL AUTO_INCREMENT,
+  SupplierName varchar(100) NOT NULL,
+  Address text,
+  Phone varchar(20),
+  Email varchar(100),
+  ContractDetails text,
+  CertificationDetails text,
+  Status enum('Active','Inactive') DEFAULT 'Active',
+  PRIMARY KEY (SupplierID)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+-- Bảng Products (Sản phẩm)
+CREATE TABLE products (
+  ProductID int(11) NOT NULL AUTO_INCREMENT,
+  ProductName varchar(100) NOT NULL,
+  Description text,
+  Price decimal(10,2) NOT NULL,
+  StockQuantity int(11) NOT NULL,
+  CategoryID int(11),
+  SupplierID int(11),
+  Origin varchar(100),
+  HarvestDate date,
+  ExpiryDate date,
+  StorageConditions text,
+  Unit varchar(20),
+  Nutrition text,
+  Certification varchar(100),
+  Seasonality varchar(50),
+  ImagePath varchar(255),
+  PRIMARY KEY (ProductID),
+  FOREIGN KEY (CategoryID) REFERENCES categories(CategoryID),
+  FOREIGN KEY (SupplierID) REFERENCES suppliers(SupplierID)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+-- Bảng Users (Người dùng)
+CREATE TABLE users (
+  UserID int(11) NOT NULL AUTO_INCREMENT,
+  Username varchar(50) NOT NULL UNIQUE,
+  Password varchar(255) NOT NULL,
+  Email varchar(100) NOT NULL UNIQUE,
+  FullName varchar(100) NOT NULL,
+  Address text,
+  PhoneNumber varchar(20),
+  Role enum('Customer','Admin') NOT NULL,
+  Status enum('Active','Locked') DEFAULT 'Active',
+  MembershipPoints int DEFAULT 0,
+  RegisterDate datetime DEFAULT current_timestamp,
+  PRIMARY KEY (UserID)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+-- Bảng Inventory (Kho)
+CREATE TABLE inventory (
+  InventoryID int(11) NOT NULL AUTO_INCREMENT,
+  ProductID int(11),
+  QuantityReceived int(11) NOT NULL,
+  ReceiveDate datetime DEFAULT current_timestamp,
+  StorageLocation varchar(100),
+  Temperature decimal(5,2),
+  Humidity decimal(5,2),
+  BatchNumber varchar(50),
+  QualityStatus varchar(50),
+  PRIMARY KEY (InventoryID),
+  FOREIGN KEY (ProductID) REFERENCES products(ProductID)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+-- Bảng Orders (Đơn hàng)
+CREATE TABLE orders (
+  OrderID int(11) NOT NULL AUTO_INCREMENT,
+  UserID int(11) NOT NULL,
+  OrderDate datetime DEFAULT current_timestamp,
+  TotalAmount decimal(10,2) NOT NULL,
+  ShippingAddress text NOT NULL,
+  PhoneNumber varchar(15) NOT NULL,
+  Email varchar(100) NOT NULL,
+  PaymentMethod varchar(50) NOT NULL,
+  OrderStatus varchar(50) DEFAULT 'Chờ xác nhận',
+  DeliveryTime datetime,
+  StorageNotes text,
+  GiftWrapping boolean DEFAULT false,
+  GiftMessage text,
+  PreferredRipeness varchar(50),
+  PRIMARY KEY (OrderID),
+  FOREIGN KEY (UserID) REFERENCES users(UserID)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+-- Bảng OrderDetails (Chi tiết đơn hàng)
+CREATE TABLE orderdetails (
+  OrderDetailID int(11) NOT NULL AUTO_INCREMENT,
+  OrderID int(11) NOT NULL,
+  ProductID int(11) NOT NULL,
+  Quantity int(11) NOT NULL,
+  UnitPrice decimal(10,2) NOT NULL,
+  Subtotal decimal(10,2) NOT NULL,
+  PRIMARY KEY (OrderDetailID),
+  FOREIGN KEY (OrderID) REFERENCES orders(OrderID),
+  FOREIGN KEY (ProductID) REFERENCES products(ProductID)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+-- Bảng Reviews (Đánh giá)
+CREATE TABLE reviews (
+  ReviewID int(11) NOT NULL AUTO_INCREMENT,
+  UserID int(11),
+  ProductID int(11),
+  OrderID int(11),
+  Rating int(11) NOT NULL,
+  Comment text,
+  ReviewDate datetime DEFAULT current_timestamp,
+  PRIMARY KEY (ReviewID),
+  FOREIGN KEY (UserID) REFERENCES users(UserID),
+  FOREIGN KEY (ProductID) REFERENCES products(ProductID),
+  FOREIGN KEY (OrderID) REFERENCES orders(OrderID)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+-- Bảng Promotions (Khuyến mãi)
+CREATE TABLE promotions (
+  PromotionID int(11) NOT NULL AUTO_INCREMENT,
+  PromotionName varchar(100) NOT NULL,
+  Description text,
+  StartDate datetime NOT NULL,
+  EndDate datetime NOT NULL,
+  DiscountType enum('Percentage','FixedAmount') NOT NULL,
+  DiscountValue decimal(10,2) NOT NULL,
+  MinimumOrderValue decimal(10,2),
+  MaximumDiscount decimal(10,2),
+  Status enum('Active','Inactive') DEFAULT 'Active',
+  PRIMARY KEY (PromotionID)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+-- Bảng Subscriptions (Đăng ký định kỳ)
+CREATE TABLE subscriptions (
+  SubscriptionID int(11) NOT NULL AUTO_INCREMENT,
+  UserID int(11) NOT NULL,
+  PlanType varchar(50) NOT NULL,
+  Frequency varchar(50) NOT NULL,
+  StartDate date NOT NULL,
+  NextDeliveryDate date,
+  Status varchar(50) DEFAULT 'Active',
+  PRIMARY KEY (SubscriptionID),
+  FOREIGN KEY (UserID) REFERENCES users(UserID)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+-- Bảng QualityControl (Kiểm soát chất lượng)
+CREATE TABLE qualitycontrol (
+  CheckID int(11) NOT NULL AUTO_INCREMENT,
+  ProductID int(11) NOT NULL,
+  BatchNumber varchar(50) NOT NULL,
+  CheckDate datetime DEFAULT current_timestamp,
+  Temperature decimal(5,2),
+  Humidity decimal(5,2),
+  Appearance varchar(100),
+  Ripeness varchar(50),
+  Notes text,
+  PRIMARY KEY (CheckID),
+  FOREIGN KEY (ProductID) REFERENCES products(ProductID)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+-- Bảng ShippingMethods (Phương thức vận chuyển)
+CREATE TABLE shippingmethods (
+  ShippingMethodID int(11) NOT NULL AUTO_INCREMENT,
+  MethodName varchar(100) NOT NULL,
+  Description text,
+  BaseCost decimal(10,2) NOT NULL,
+  TemperatureControlled boolean DEFAULT false,
+  EstimatedDeliveryTime varchar(50),
+  PRIMARY KEY (ShippingMethodID)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+-- Bảng Wastage (Quản lý hàng hỏng)
+CREATE TABLE wastage (
+  WastageID int(11) NOT NULL AUTO_INCREMENT,
+  ProductID int(11) NOT NULL,
+  Quantity decimal(10,2) NOT NULL,
+  WastageDate datetime DEFAULT current_timestamp,
+  Reason text,
+  HandlingMethod varchar(100),
+  Cost decimal(10,2),
+  PRIMARY KEY (WastageID),
+  FOREIGN KEY (ProductID) REFERENCES products(ProductID)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+-- Bảng MembershipLevels (Cấp độ thành viên)
+CREATE TABLE membershiplevels (
+  LevelID int(11) NOT NULL AUTO_INCREMENT,
+  LevelName varchar(50) NOT NULL,
+  MinPoints int NOT NULL,
+  DiscountPercentage decimal(5,2),
+  Benefits text,
+  PRIMARY KEY (LevelID)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+-- Bảng thanh toán
+CREATE TABLE `paymentmethods` (
+  `PaymentMethodID` int(11) NOT NULL,
+  `MethodName` varchar(50) NOT NULL,
+  `Description` text DEFAULT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;

@@ -72,7 +72,7 @@ Dự án có tích hợp các dịch vụ sau (sử dụng thông tin sandbox/te
 *   **Thanh toán:** MOMO, VNPAY, ZaloPay
 *   **Đăng nhập:** Google OAuth
 *   **Bản đồ:** Goong Maps
-*   **Google Sheets:** Có vẻ như được dùng để xuất dữ liệu đơn hàng.
+*   **Google Sheets:** Lưu dữ liệu đơn hàng và gửi mail thông báo thông báo theo ngày và tháng.
 
 ---
 *Lưu ý: Các API key và thông tin nhạy cảm trong file `config.php` là thông tin dành cho môi trường test. Vui lòng thay thế bằng thông tin của bạn khi triển khai thực tế.*
